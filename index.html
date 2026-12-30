@@ -1800,5 +1800,43 @@
 })();
 </script>
 
+<!-- Live Contact Form Widget (Web3Forms) -->
+<style>
+  #live-contact-btn { position:fixed; bottom:20px; left:20px; z-index:9999; background:#22d3ee; color:#0b0d12; border:none; border-radius:9999px; padding:10px 16px; font:600 13px ui-sans-serif,system-ui,sans-serif; cursor:pointer; box-shadow:0 8px 24px rgba(34,211,238,.35); transition:transform .2s ease; }
+  #live-contact-btn:hover { transform:translateY(-2px); }
+  #live-contact-drawer { position:fixed; bottom:70px; left:20px; z-index:9999; width:310px; background:rgba(18,22,32,.96); backdrop-filter:blur(12px); border:1px solid rgba(34,211,238,.35); border-radius:14px; padding:16px; color:#e2e8f0; font-family:ui-sans-serif,system-ui,sans-serif; box-shadow:0 16px 40px rgba(0,0,0,.5); display:none; }
+  #live-contact-drawer.open { display:block; }
+  #live-contact-drawer h4 { margin:0 0 10px; font-size:14px; color:#f8fafc; display:flex; justify-content:space-between; align-items:center; }
+  #live-contact-drawer input, #live-contact-drawer textarea { width:100%; box-sizing:border-box; margin-bottom:8px; padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:#f8fafc; font-size:13px; outline:none; }
+  #live-contact-drawer button[type="submit"] { width:100%; padding:9px; border:none; border-radius:8px; background:#22d3ee; color:#0b0d12; font-weight:700; font-size:13px; cursor:pointer; }
+  #live-contact-status { margin-top:8px; font-size:12px; color:#94a3b8; }
+</style>
+<button id="live-contact-btn" onclick="document.getElementById('live-contact-drawer').classList.toggle('open')">Message Me</button>
+<div id="live-contact-drawer">
+  <h4><span>Send a Direct Message</span><span style="cursor:pointer;color:#94a3b8;" onclick="document.getElementById('live-contact-drawer').classList.remove('open')">✕</span></h4>
+  <form id="live-contact-form">
+    <input type="hidden" name="access_key" value="c0ef8338-0add-4e05-9a26-58b88eaf7177" />
+    <input type="hidden" name="subject" value="New Portfolio Inquiry" />
+    <input type="text" name="name" placeholder="Your name" required />
+    <input type="email" name="email" placeholder="Your email" required />
+    <textarea name="message" rows="3" placeholder="Tell me about the role or project..." required></textarea>
+    <button type="submit">Send Message</button>
+    <div id="live-contact-status"></div>
+  </form>
+</div>
+<script>
+document.getElementById("live-contact-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const s = document.getElementById("live-contact-status");
+  s.textContent = "Sending..."; s.style.color = "#94a3b8";
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", { method:"POST", body:new FormData(this) });
+    const d = await r.json();
+    if (d.success) { s.textContent = "Sent! I'll get back to you soon."; s.style.color = "#10b981"; this.reset(); }
+    else { s.textContent = "Failed to send. Please try again."; s.style.color = "#f59e0b"; }
+  } catch { s.textContent = "Network error. Please try again."; s.style.color = "#f59e0b"; }
+});
+</script>
+
 </body>
 </html>
