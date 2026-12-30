@@ -799,6 +799,14 @@
       .cv-sheet { padding: 0.35in !important; border-radius: 0 !important; }
     }
   </style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b0d12%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%2322d3ee%27 font-family=%27monospace%27 font-weight=%27700%27 font-size=%2724%27%3ETPN%3C/text%3E%3C/svg%3E" />
+<meta property="og:title" content="Tsireledzo Prince Netshilonwe — Software &amp; AI Engineer" />
+<meta property="og:description" content="Interactive portfolio featuring PulseNotes, Rapid Care, and Ngobe Exalt. Co-founder @ MSTR Software Solutions." />
+<meta property="og:url" content="https://tsireledzonetshilonwe.github.io/Digital-portolio/" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Tsireledzo Prince Netshilonwe — Portfolio" />
+<meta name="twitter:description" content="Software Developer | Backend AI &amp; Full-Stack | Co-founder @ MSTR Software Solutions" />
 </head>
 <body>
   <!-- TOP NAVIGATION -->
@@ -1836,6 +1844,169 @@ document.getElementById("live-contact-form").addEventListener("submit", async fu
     else { s.textContent = "Failed to send. Please try again."; s.style.color = "#f59e0b"; }
   } catch { s.textContent = "Network error. Please try again."; s.style.color = "#f59e0b"; }
 });
+</script>
+
+
+<!-- === ADVANCED ENHANCEMENTS (2,3,4,5,6) === -->
+<style>
+  /* Floating top-right mini pill bar for Cmd+K, Q&A, MSTR Status, Visitor Count */
+  #enh-dock {
+    position: fixed; top: 72px; right: 16px; z-index: 9990;
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 360px;
+    font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px;
+  }
+  .enh-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 9999px;
+    background: rgba(18, 22, 32, 0.90); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14); color: #e2e8f0;
+    cursor: pointer; text-decoration: none; transition: border-color .15s, transform .15s;
+  }
+  .enh-pill:hover { border-color: #22d3ee; transform: translateY(-1px); }
+  .enh-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
+
+  /* Shared Backdrop & Modal for Cmd+K and Q&A */
+  .enh-backdrop {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(5, 7, 12, 0.72); backdrop-filter: blur(6px);
+    display: none; align-items: flex-start; justify-content: center; padding-top: 10vh;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .enh-backdrop.open { display: flex; }
+  .enh-modal {
+    width: min(520px, 92vw); background: #121620; color: #e2e8f0;
+    border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); overflow: hidden;
+  }
+  .enh-modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-weight: 600; font-size: 13px; color: #f8fafc;
+  }
+  .enh-close { cursor: pointer; color: #94a3b8; font-size: 15px; }
+  #cmdk-input {
+    width: 100%; box-sizing: border-box; padding: 13px 16px; border: none; outline: none;
+    background: rgba(255, 255, 255, 0.03); color: #f8fafc; font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  #cmdk-list { max-height: 300px; overflow-y: auto; padding: 6px; }
+  .cmdk-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; color: #cbd5e1;
+  }
+  .cmdk-item:hover { background: rgba(34, 211, 238, 0.14); color: #22d3ee; }
+  .cmdk-item span.k { font-size: 10px; color: #64748b; font-family: ui-monospace, monospace; }
+
+  /* Q&A Modal */
+  #qa-body { padding: 16px; }
+  #qa-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .qa-chip {
+    padding: 6px 10px; border-radius: 8px; font-size: 12px;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1; cursor: pointer;
+  }
+  .qa-chip:hover { border-color: #22d3ee; color: #22d3ee; }
+  #qa-answer {
+    padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.55;
+    background: rgba(34, 211, 238, 0.06); border: 1px solid rgba(34, 211, 238, 0.22);
+    color: #e2e8f0; min-height: 64px;
+  }
+</style>
+
+<div id="enh-dock">
+  <button class="enh-pill" onclick="window.__openCmdK()" title="Quick Command Palette">⌘K Commands</button>
+  <button class="enh-pill" onclick="window.__openQA()" title="Ask About My Experience">Ask Q&amp;A</button>
+  <a class="enh-pill" href="https://mstrsoftwaresolutions.co.za" target="_blank" rel="noopener">
+    <i class="enh-dot"></i>MSTR Active
+  </a>
+  <div class="enh-pill" style="cursor:default;" title="Privacy-first page views">
+    Views: <strong id="enh-views" style="color:#22d3ee;">--</strong>
+  </div>
+</div>
+
+<!-- Cmd+K Palette -->
+<div id="cmdk-bg" class="enh-backdrop" onclick="if(event.target===this)this.classList.remove(\x27open\x27)">
+  <div class="enh-modal">
+    <input id="cmdk-input" type="text" placeholder="Type a command (e.g. email, github, mstr, q&amp;a, theme)..." oninput="window.__filterCmdK(this.value)" />
+    <div id="cmdk-list"></div>
+  </div>
+</div>
+
+<!-- Ask About My Experience Q&A -->
+<div id="qa-bg" class="enh-backdrop" onclick="if(event.target===this)this.classList.remove(\x27open\x27)">
+  <div class="enh-modal">
+    <div class="enh-modal-head">
+      <span>Quick Q&amp;A — Tsireledzo Prince Netshilonwe</span>
+      <span class="enh-close" onclick="document.getElementById(\x27qa-bg\x27).classList.remove(\x27open\x27)">✕</span>
+    </div>
+    <div id="qa-body">
+      <div id="qa-chips"></div>
+      <div id="qa-answer">Pick a question above for an instant summary of my experience, stack, or projects.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Cmd+K actions
+  const cmds = [
+    { label: "Open Ask About My Experience (Q&A)", k: "MODAL", run: () => window.__openQA() },
+    { label: "Send Direct Message (Web3Forms)", k: "CONTACT", run: () => { const d = document.getElementById("live-contact-drawer"); if(d) d.classList.add("open"); } },
+    { label: "Copy Email (Tsireledzombedzi93@gmail.com)", k: "COPY", run: () => { navigator.clipboard.writeText("Tsireledzombedzi93@gmail.com"); alert("Copied: Tsireledzombedzi93@gmail.com"); } },
+    { label: "Copy Phone (079 897 6817)", k: "COPY", run: () => { navigator.clipboard.writeText("079 897 6817"); alert("Copied: 079 897 6817"); } },
+    { label: "Open GitHub Profile", k: "LINK", run: () => window.open("https://github.com/tsireledzonetshilonwe", "_blank") },
+    { label: "Open PulseNotes Repository", k: "LINK", run: () => window.open("https://github.com/tsireledzonetshilonwe/PulseNotes", "_blank") },
+    { label: "Open MSTR Software Solutions", k: "LINK", run: () => window.open("https://mstrsoftwaresolutions.co.za", "_blank") },
+    { label: "Toggle Dark / Light Theme", k: "UI", run: () => { const h = document.documentElement; h.setAttribute("data-theme", h.getAttribute("data-theme")==="dark"?"light":"dark"); } },
+    { label: "Print / Save Portfolio as PDF", k: "PRINT", run: () => window.print() }
+  ];
+  window.__filterCmdK = function(q) {
+    const list = document.getElementById("cmdk-list");
+    const term = (q || "").toLowerCase();
+    list.innerHTML = cmds.filter(c => c.label.toLowerCase().includes(term)).map((c, i) =>
+      `<div class="cmdk-item" data-idx="${cmds.indexOf(c)}"><span>${c.label}</span><span class="k">${c.k}</span></div>`
+    ).join("");
+    list.querySelectorAll(".cmdk-item").forEach(el => {
+      el.onclick = () => { document.getElementById("cmdk-bg").classList.remove("open"); cmds[el.dataset.idx].run(); };
+    });
+  };
+  window.__openCmdK = function() {
+    const bg = document.getElementById("cmdk-bg");
+    bg.classList.add("open");
+    const inp = document.getElementById("cmdk-input");
+    inp.value = ""; window.__filterCmdK(""); setTimeout(() => inp.focus(), 40);
+  };
+  document.addEventListener("keydown", e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); window.__openCmdK(); }
+    if (e.key === "Escape") { document.getElementById("cmdk-bg").classList.remove("open"); document.getElementById("qa-bg").classList.remove("open"); }
+  });
+
+  // Q&A Data
+  const qa = [
+    ["Why hire for Backend AI?", "I combine hands-on Python AI backend engineering from my FlyRank AI internship with production Java/Spring Boot 3.4.1 & Gemini API experience from building PulseNotes. I care about clean APIs, reliable data flows, and shipping features on schedule."],
+    ["FlyRank AI Internship", "Backend AI Engineer Intern (Remote, Jun 2026 – Sep 2026). I built and maintained Python AI services and data flows for FlyRank\x27s organic-growth automation platform, collaborating remotely across the full SDLC."],
+    ["Plum Systems Internship", "Software Development Intern (Jan 2025 – Dec 2025). Built, tested, and maintained production React & JavaScript web apps using Agile/Scrum, Git branching workflows, peer code reviews, and technical documentation."],
+    ["MSTR Software Solutions", "Co-founder & Engineer at MSTR Software Solutions (mstrsoftwaresolutions.co.za), founded in 2026 (Built by Four). We build custom mobile apps, web apps, SaaS platforms, and flagship products including Rapid Care and Ngobe Exalt."],
+    ["PulseNotes Project", "PulseNotes is an AI-powered note organizer built with Java, Spring Boot 3.4.1, H2 database, and the Gemini API to intelligently process, tag, and organize raw notes."],
+    ["Education & Certs", "Diploma in ICT — Applications Development (CPUT, 2023–2025, NQF 6) with distinctions in Project 3 (85%) and Project Presentation 3 (75%). Certificate in Cyber Security — Cum Laude (CSI Academy)."]
+  ];
+  window.__openQA = function() {
+    document.getElementById("qa-bg").classList.add("open");
+    const box = document.getElementById("qa-chips");
+    if (!box.innerHTML) {
+      box.innerHTML = qa.map((item, i) => `<button class="qa-chip" data-i="${i}">${item[0]}</button>`).join("");
+      box.querySelectorAll(".qa-chip").forEach(b => {
+        b.onclick = () => { document.getElementById("qa-answer").textContent = qa[b.dataset.i][1]; };
+      });
+    }
+  };
+
+  // Privacy-First Visitor Counter (no cookies)
+  fetch("https://api.counterapi.dev/v1/tsireledzonetshilonwe-portfolio/visits/up")
+    .then(r => r.json())
+    .then(d => { const el = document.getElementById("enh-views"); if (el && d.count !== undefined) el.textContent = d.count; })
+    .catch(() => { const el = document.getElementById("enh-views"); if (el) el.textContent = "—"; });
+})();
 </script>
 
 </body>
