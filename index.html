@@ -1685,5 +1685,120 @@
       });
     })();
   </script>
+
+<!-- Live GitHub Telemetry Widget -->
+<style>
+  #live-github-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: #e2e8f0;
+    background: rgba(18, 22, 32, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    padding: 12px 14px;
+    width: 270px;
+    transition: all 0.25s ease;
+  }
+  #live-github-widget .gh-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    color: #22d3ee;
+  }
+  #live-github-widget .gh-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    margin-right: 6px;
+    box-shadow: 0 0 8px #10b981;
+  }
+  #live-github-widget .gh-body {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: none;
+  }
+  #live-github-widget.open .gh-body {
+    display: block;
+  }
+  #live-github-widget .gh-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  #live-github-widget .gh-stat span {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  #live-github-widget .gh-repo {
+    display: block;
+    padding: 6px 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+  #live-github-widget .gh-repo:hover {
+    border-color: rgba(34, 211, 238, 0.4);
+    color: #22d3ee;
+  }
+</style>
+<div id="live-github-widget" class="open">
+  <div class="gh-head" onclick="document.getElementById('live-github-widget').classList.toggle('open')">
+    <span><i class="gh-dot"></i>GitHub Live</span>
+    <span style="font-size:10px;color:#94a3b8;" id="gh-toggle-label">@tsireledzonetshilonwe</span>
+  </div>
+  <div class="gh-body">
+    <div class="gh-stats">
+      <div class="gh-stat">Repos<span id="gh-repos">--</span></div>
+      <div class="gh-stat">Followers<span id="gh-followers">--</span></div>
+      <div class="gh-stat">Updated<span id="gh-updated" style="font-size:12px;margin-top:2px;">--</span></div>
+    </div>
+    <div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.05em;">Latest Pushes</div>
+    <div id="gh-repo-list"><div style="margin-top:6px;color:#64748b;">Syncing with GitHub API...</div></div>
+  </div>
+</div>
+<script>
+(async function () {
+  const user = "tsireledzonetshilonwe";
+  try {
+    const [uRes, rRes] = await Promise.all([
+      fetch(`https://api.github.com/users/${user}`),
+      fetch(`https://api.github.com/users/${user}/repos?sort=updated&per_page=3`)
+    ]);
+    if (!uRes.ok || !rRes.ok) throw new Error("API limit");
+    const u = await uRes.json();
+    const repos = await rRes.json();
+    document.getElementById("gh-repos").textContent = u.public_repos ?? 0;
+    document.getElementById("gh-followers").textContent = u.followers ?? 0;
+    const d = new Date(u.updated_at);
+    document.getElementById("gh-updated").textContent = d.toLocaleDateString("en-ZA", { day: "2-digit", month: "short" });
+    const list = document.getElementById("gh-repo-list");
+    list.innerHTML = repos.map(r => `
+      <a class="gh-repo" href="${r.html_url}" target="_blank" rel="noopener">
+        <strong style="color:#f8fafc;">${r.name}</strong>
+        <div style="font-size:10px;color:#94a3b8;">${r.language || "Code"} • ★ ${r.stargazers_count}</div>
+      </a>
+    `).join("");
+  } catch (e) {
+    document.getElementById("gh-repo-list").innerHTML = '<div style="margin-top:6px;color:#f59e0b;">Offline or rate-limited. Refresh shortly.</div>';
+  }
+})();
+</script>
+
 </body>
 </html>
