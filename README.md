@@ -2,7 +2,7 @@
 
 A zero-dependency, single-file portfolio built with vanilla HTML, CSS, and JavaScript and hosted on GitHub Pages.
 
-**Live Site:** https://tsireledzonetshilonwe.github.io/Digital-portolio/
+**Live Site:** https://github.com/tsireledzonetshilonwe/Digital-portolio
 
 ## Highlights
 - **Interactive Bento Dashboard UI** — Matte graphite dark mode & crisp light mode with zero external framework dependencies.
