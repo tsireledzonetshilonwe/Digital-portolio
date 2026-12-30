@@ -807,18 +807,47 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Tsireledzo Prince Netshilonwe — Portfolio" />
 <meta name="twitter:description" content="Software Developer | Backend AI &amp; Full-Stack | Co-founder @ MSTR Software Solutions" />
+
 <style id="mobile-widget-fix">
 @media (max-width: 768px) {
   #enh-dock { display: none !important; }
-  #github-live-widget, .github-live-widget, [id*="github-live"], [class*="github-live"] {
+  .github-live-widget, #github-live-widget, [id*="github"], [class*="github"] {
     display: none !important;
   }
-  #live-contact-btn, #contact-trigger, .contact-trigger, [id*="contact-btn"] {
-    bottom: 84px !important;
-    left: 14px !important;
-  }
+  body { padding-bottom: 110px !important; }
 }
 </style>
+<script id="mobile-widget-fix-js">
+(function(){
+  if (window.innerWidth > 768) return;
+  function cleanMobile() {
+    document.querySelectorAll("div, section, aside").forEach(function(el) {
+      var cs = window.getComputedStyle(el);
+      if (cs.position === "fixed" || cs.position === "sticky") {
+        var txt = (el.innerText || "");
+        if (txt.includes("GitHub Live") || txt.includes("LATEST PUSHES")) {
+          el.style.setProperty("display", "none", "important");
+        }
+      }
+    });
+    document.querySelectorAll("button, a, div").forEach(function(el) {
+      if ((el.innerText || "").trim() === "Message Me") {
+        var p = el;
+        while (p && p !== document.body && window.getComputedStyle(p).position !== "fixed") p = p.parentElement;
+        if (p && p !== document.body) {
+          p.style.setProperty("bottom", "90px", "important");
+          p.style.setProperty("left", "14px", "important");
+          p.style.setProperty("transform", "scale(0.9)", "important");
+          p.style.setProperty("transform-origin", "bottom left", "important");
+        }
+      }
+    });
+  }
+  document.addEventListener("DOMContentLoaded", cleanMobile);
+  setTimeout(cleanMobile, 800);
+  setTimeout(cleanMobile, 2000);
+})();
+</script>
 </head>
 <body>
   <!-- TOP NAVIGATION -->
