@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TPN // ENG — Tsireledzo Prince Netshilonwe</title>
+  <meta name="description" content="Bento Engineering Command Center portfolio of Tsireledzo Prince Netshilonwe — Software Developer, AI & Backend Engineering, Full-Stack, Co-Founder @ MSTR Software Solutions." />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — BENTO ENGINEERING COMMAND CENTER
+       Zero external URLs, links, or CDN dependencies.
+       ============================================================ */
+    :root {
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+      --nav-h: 64px;
+      --max-w: 1240px;
+      --t-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      --t-med: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b0d12;
+      --card: #121620;
+      --card-2: #171c29;
+      --nav-bg: rgba(11, 13, 18, 0.84);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --cyan-border: rgba(34, 211, 238, 0.35);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.12);
+      --spotlight: rgba(34, 211, 238, 0.14);
+      --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.72);
+      --heat-0: rgba(255, 255, 255, 0.04);
+      --heat-1: rgba(34, 211, 238, 0.22);
+      --heat-2: rgba(34, 211, 238, 0.48);
+      --heat-3: rgba(34, 211, 238, 0.76);
+      --heat-4: #22d3ee;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --nav-bg: rgba(241, 245, 249, 0.88);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --cyan: #0891b2;
+      --cyan-soft: rgba(8, 145, 178, 0.1);
+      --cyan-border: rgba(8, 145, 178, 0.35);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --amber-border: rgba(217, 119, 6, 0.35);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+      --spotlight: rgba(8, 145, 178, 0.09);
+      --shadow: 0 20px 45px -18px rgba(15, 23, 42, 0.14);
+      --heat-0: rgba(15, 23, 42, 0.06);
+      --heat-1: rgba(8, 145, 178, 0.22);
+      --heat-2: rgba(8, 145, 178, 0.48);
+      --heat-3: rgba(8, 145, 178, 0.74);
+      --heat-4: #0891b2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.55;
+      transition: background var(--t-med), color var(--t-med);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--cyan-soft), transparent 34%),
+        radial-gradient(circle at 88% 12%, var(--amber-soft), transparent 30%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+    .mono { font-family: var(--font-mono); }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    @media (min-width: 768px) { .container { padding: 0 2rem; } }
+
+    /* ============================================================
+       NAVIGATION BAR
+       ============================================================ */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 80;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .brand-badge span.slash { color: var(--cyan); }
+
+    .nav-tabs {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    @media (min-width: 820px) { .nav-tabs { display: flex; } }
+
+    .nav-tab {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0.42rem 0.8rem;
+      border-radius: 6px;
+      transition: all var(--t-fast);
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.52rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      transition: all var(--t-fast);
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--cyan-border); color: var(--cyan); transform: translateY(-1px); }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .btn-cyan {
+      background: var(--cyan);
+      color: #06212a;
+      border-color: var(--cyan);
+    }
+    html[data-theme="light"] .btn-cyan { color: #ffffff; }
+    .btn-cyan:hover { filter: brightness(1.07); color: #06212a; }
+    html[data-theme="light"] .btn-cyan:hover { color: #ffffff; }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+    .btn-amber:hover { background: var(--amber); color: #1c1100; }
+
+    .btn-sm { padding: 0.36rem 0.65rem; font-size: 0.76rem; }
+
+    /* ============================================================
+       SPOTLIGHT BENTO CARDS
+       ============================================================ */
+    main { padding-top: calc(var(--nav-h) + 1.5rem); padding-bottom: 3.5rem; }
+
+    .bento-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      overflow: hidden;
+      transition: border-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+    }
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mx, -200px) var(--my, -200px),
+        var(--spotlight),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity var(--t-med);
+    }
+    .bento-card:hover::before { opacity: 1; }
+    .bento-card:hover { border-color: var(--border-strong); }
+    .bento-card > * { position: relative; z-index: 1; }
+
+    .card-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-strong);
+      background: var(--card-2);
+      color: var(--text-muted);
+    }
+    .badge-cyan { background: var(--cyan-soft); border-color: var(--cyan-border); color: var(--cyan); }
+    .badge-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .badge-green { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.35); color: var(--green); }
+
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* ============================================================
+       TOP BENTO GRID (OVERVIEW)
+       ============================================================ */
+    .bento-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 960px) {
+      .bento-top {
+        grid-template-columns: 1.45fr 0.85fr;
+      }
+    }
+
+    .bento-mid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (min-width: 960px) {
+      .bento-mid {
+        grid-template-columns: 1.15fr 1fr;
+      }
+    }
+
+    .hero-name {
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 62ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .identity-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    /* Telemetry card */
+    .clock-big {
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .tele-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      margin-top: 0.55rem;
+    }
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Role-Fit Matcher */
+    .role-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+    .role-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.38rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card-2);
+      color: var(--text-muted);
+      transition: all var(--t-fast);
+    }
+    .role-pill.active, .role-pill:hover {
+      border-color: var(--cyan-border);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+    .matcher-input {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.84rem;
+      margin-bottom: 0.85rem;
+    }
+    .matcher-input:focus { outline: none; border-color: var(--cyan); }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+    .meter-score {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+    .meter-track {
+      height: 8px;
+      width: 100%;
+      border-radius: var(--radius-full);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 0.65rem;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .matcher-hits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      min-height: 24px;
+    }
+
+    /* Heatmap */
+    .heatmap-wrap {
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      margin-top: 0.65rem;
+    }
+
+    /* ============================================================
+       SECTIONS
+       ============================================================ */
+    .section-block {
+      padding: 2.25rem 0;
+      scroll-margin-top: calc(var(--nav-h) + 1rem);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       PULSENOTES AI MINI-SANDBOX
+       ============================================================ */
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 860px) {
+      .sandbox-grid { grid-template-columns: 1.1fr 0.9fr; }
+    }
+    .sandbox-ta {
+      width: 100%;
+      min-height: 132px;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.88rem;
+      resize: vertical;
+      margin-bottom: 0.75rem;
+    }
+    .sandbox-ta:focus { outline: none; border-color: var(--cyan); }
+    .sandbox-out {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .out-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 0.25rem;
+    }
+
+    /* ============================================================
+       PROJECTS GRID (EXACTLY 3 PROJECTS)
+       ============================================================ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 820px) {
+      .projects-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .proj-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      width: 100%;
+      height: 100%;
+    }
+    .proj-card:hover {
+      border-color: var(--cyan-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .proj-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0.5rem 0 0.35rem;
+    }
+    .proj-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all var(--t-fast);
+    }
+    .tag.match-hit {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+      font-weight: 600;
+    }
+    .proj-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ============================================================
+       EXPERIENCE, SKILLS, EDUCATION & REFERENCE
+       ============================================================ */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 960px) {
+      .exp-grid { grid-template-columns: 1.25fr 0.75fr; }
+    }
+
+    .exp-item {
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+    .exp-role { font-size: 1.05rem; font-weight: 700; }
+    .exp-org { font-size: 0.86rem; color: var(--cyan); font-weight: 600; }
+    .exp-date { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dim); margin: 0.15rem 0 0.55rem; }
+    .exp-bullets { margin-left: 1.15rem; display: flex; flex-direction: column; gap: 0.38rem; font-size: 0.86rem; color: var(--text-muted); }
+    .exp-bullets li.bullet-hit { color: var(--text); background: var(--amber-soft); padding: 0.18rem 0.45rem; border-radius: 5px; border-left: 2px solid var(--amber); }
+
+    .skill-group { margin-bottom: 0.9rem; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group-name {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 0.4rem;
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+       ============================================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 860px) {
+      .contact-grid { grid-template-columns: 0.85fr 1.15fr; }
+    }
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 0.35rem;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.88rem;
+      margin-bottom: 0.85rem;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--cyan); }
+    .field textarea { min-height: 105px; resize: vertical; }
+
+    /* ============================================================
+       SLIDE-OVER ARCHITECTURE DRAWER
+       ============================================================ */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(6px);
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-panel {
+      width: min(560px, 100vw);
+      height: 100vh;
+      background: var(--card);
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      animation: slideIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes slideIn {
+      from { transform: translateX(36px); opacity: 0.4; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .drawer-head {
+      padding: 1.25rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .arch-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    /* ============================================================
+       PRINTABLE CV MODAL
+       ============================================================ */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .cv-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 2rem;
+      border-radius: var(--radius-sm);
+      line-height: 1.5;
+    }
+    .cv-sheet h2 { font-size: 1.4rem; color: #0f172a; }
+    .cv-sheet h3 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0891b2;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 0.2rem;
+      margin: 1rem 0 0.45rem;
+    }
+    .cv-sheet p, .cv-sheet li { font-size: 0.82rem; color: #334155; }
+    .cv-sheet ul { margin-left: 1.15rem; margin-top: 0.2rem; }
+
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    #toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      z-index: 200;
+      background: var(--card-2);
+      border: 1px solid var(--cyan-border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--t-fast), transform var(--t-fast);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0 2.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #cv-print-area, #cv-print-area * { visibility: visible !important; }
+      #cv-print-area { position: fixed; inset: 0; background: #ffffff !important; padding: 0; }
+      .cv-sheet { padding: 0.35in !important; border-radius: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#overview" class="brand-badge">
+        <span>TPN</span><span class="slash">//</span><span>ENG</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Section navigation">
+        <a href="#overview" class="nav-tab active" data-tab="overview">Overview</a>
+        <a href="#projects" class="nav-tab" data-tab="projects">Projects</a>
+        <a href="#experience" class="nav-tab" data-tab="experience">Experience</a>
+        <a href="#contact" class="nav-tab" data-tab="contact">Contact</a>
+      </nav>
+
+      <div class="top-actions">
+        <button id="theme-btn" class="btn btn-sm" aria-label="Toggle Light/Dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="theme-label">Light</span>
+        </button>
+        <button id="open-cv-btn" class="btn btn-cyan btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          Print / Save CV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- OVERVIEW / TOP BENTO GRID -->
+    <section id="overview" class="section-block" style="padding-top:0.5rem">
+      <div class="bento-top">
+        <!-- 1. Identity Card -->
+        <div class="bento-card">
+          <div class="card-kicker">
+            <span class="badge badge-amber">Co-Founder @ MSTR Software Solutions</span>
+            <span class="badge">Kempton Park, Gauteng, SA</span>
+          </div>
+          <h1 class="hero-name">Tsireledzo Prince Netshilonwe</h1>
+          <p class="hero-title">Software Developer | AI &amp; Backend Engineering | Full-Stack | Co-Founder @ MSTR Software Solutions</p>
+          <p class="hero-bio">
+            Recent ICT Applications Development graduate (CPUT, NQF Level 6) with software development experience across web development and backend AI engineering internships. Proficient in Python, SQL, Java, and JavaScript/React, with practical exposure to REST APIs and machine learning concepts. Eager to bring an automation-and-AI mindset to a software development or digital solutions team.
+          </p>
+          <div class="identity-meta">
+            <a href="#projects" class="btn btn-cyan btn-sm">Inspect 3 Flagship Builds</a>
+            <a href="#sandbox" class="btn btn-amber btn-sm">Try PulseNotes AI Sandbox</a>
+            <span class="badge badge-green">CPUT Distinction: Project 3 (85%)</span>
+            <span class="badge">Cyber Security (Cum Laude)</span>
+          </div>
+        </div>
+
+        <!-- 2. Live Telemetry Card -->
+        <div class="bento-card">
+          <div class="card-kicker" style="justify-content:space-between;width:100%">
+            <span>Live Telemetry</span>
+            <span class="badge badge-green"><span class="pulse-dot"></span>Available</span>
+          </div>
+          <div class="clock-big" id="sast-clock">--:--:--</div>
+          <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-dim);margin-bottom:0.85rem">
+            SAST (UTC+2) &middot; Available for Software &amp; AI Engineering Roles
+          </div>
+
+          <div class="tele-row">
+            <span class="tele-val">Tsireledzombedzi93@gmail.com</span>
+            <button class="btn btn-sm copy-btn" data-copy="Tsireledzombedzi93@gmail.com" data-label="Email copied">Copy</button>
+          </div>
+          <div class="tele-row">
+            <span class="tele-val">079 897 6817</span>
+            <button class="btn btn-sm copy-btn" data-copy="079 897 6817" data-label="Phone copied">Copy</button>
+          </div>
+          <div class="tele-row">
+            <span class="tele-val">@tsireledzonetshilonwe</span>
+            <button class="btn btn-sm copy-btn" data-copy="@tsireledzonetshilonwe" data-label="GitHub handle copied">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-mid">
+        <!-- 3. Live Role-Fit Matcher Card -->
+        <div class="bento-card">
+          <div class="card-kicker">Live Role-Fit Matcher</div>
+          <div class="role-btns" id="role-btns">
+            <button class="role-pill active" data-role="backend_ai">Backend AI Engineer</button>
+            <button class="role-pill" data-role="fullstack">Full-Stack / SaaS Dev</button>
+            <button class="role-pill" data-role="java_spring">Java &amp; Spring Boot</button>
+          </div>
+          <input id="matcher-input" class="matcher-input" type="text" placeholder="Or type keywords (e.g. Python, React, SQL, Gemini, Agile)..." />
+          <div class="meter-head">
+            <span style="font-size:0.82rem;color:var(--text-muted)">Dynamic Fit Score</span>
+            <span class="meter-score" id="match-score">0%</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill" id="match-fill"></div></div>
+          <div class="matcher-hits" id="matcher-hits"></div>
+        </div>
+
+        <!-- 4. Engineering Activity Heatmap (SVG Grid) -->
+        <div class="bento-card">
+          <div class="card-kicker" style="justify-content:space-between;width:100%">
+            <span>Engineering Activity Heatmap</span>
+            <span class="mono" style="color:var(--cyan)">2025 &ndash; 2026</span>
+          </div>
+          <div class="heatmap-wrap" id="heatmap-wrap"></div>
+          <div class="heatmap-legend">
+            <span>Plum Systems &middot; FlyRank AI &middot; MSTR Studio</span>
+            <span style="display:inline-flex;align-items:center;gap:4px">
+              Less
+              <svg width="56" height="10" aria-hidden="true">
+                <rect x="0" y="0" width="9" height="9" rx="2" fill="var(--heat-0)"/>
+                <rect x="12" y="0" width="9" height="9" rx="2" fill="var(--heat-1)"/>
+                <rect x="24" y="0" width="9" height="9" rx="2" fill="var(--heat-2)"/>
+                <rect x="36" y="0" width="9" height="9" rx="2" fill="var(--heat-3)"/>
+                <rect x="48" y="0" width="9" height="9" rx="2" fill="var(--heat-4)"/>
+              </svg>
+              More
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PULSENOTES AI MINI-SANDBOX -->
+    <section id="sandbox" class="section-block" style="padding-top:0">
+      <div class="bento-card">
+        <div class="section-head" style="margin-bottom:1rem">
+          <div>
+            <div class="card-kicker" style="margin-bottom:0.3rem"><span class="badge badge-cyan">Interactive Simulation</span></div>
+            <h2 class="section-title" style="font-size:1.35rem">PulseNotes AI Mini-Sandbox</h2>
+            <p class="section-sub">Pick a raw note or type your own, then click Analyze &amp; Organize to preview client-side classification.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+            <button class="btn btn-sm sample-note-btn" data-sample="meeting">Meeting Notes</button>
+            <button class="btn btn-sm sample-note-btn" data-sample="bug">Bug Report</button>
+            <button class="btn btn-sm sample-note-btn" data-sample="study">Study Note</button>
+          </div>
+        </div>
+
+        <div class="sandbox-grid">
+          <div>
+            <textarea id="sandbox-input" class="sandbox-ta" placeholder="Paste any raw note, meeting summary, bug report, or study snippet..."></textarea>
+            <div style="display:flex;gap:0.5rem;align-items:center">
+              <button id="analyze-btn" class="btn btn-cyan">Analyze &amp; Organize</button>
+              <button id="clear-sandbox-btn" class="btn btn-sm">Clear</button>
+            </div>
+          </div>
+
+          <div class="sandbox-out" id="sandbox-out">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <div>
+                <div class="out-label">Priority</div>
+                <span class="badge badge-amber" id="sb-priority">Ready</span>
+              </div>
+              <div style="text-align:right">
+                <div class="out-label">Extracted Tags</div>
+                <div id="sb-tags" class="tag-row" style="justify-content:flex-end"><span class="tag">#pulsenotes</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="out-label">Summary</div>
+              <p id="sb-summary" style="font-size:0.86rem;color:var(--text-muted)">Click a sample note above or type your own and press Analyze &amp; Organize.</p>
+            </div>
+            <div>
+              <div class="out-label">Action Items</div>
+              <ul id="sb-actions" style="margin-left:1.1rem;font-size:0.84rem;color:var(--text-muted)">
+                <li>Waiting for note input...</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION (ONLY 3 PROJECTS) -->
+    <section id="projects" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="card-kicker" style="margin-bottom:0.25rem">Flagship Engineering Builds</div>
+          <h2 class="section-title">Selected Projects</h2>
+          <p class="section-sub">Click any project card to open the slide-over Architecture Drawer with data-flow diagram.</p>
+        </div>
+        <span class="badge badge-cyan">3 Production &amp; AI Projects</span>
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- EXPERIENCE, SKILLS & EDUCATION -->
+    <section id="experience" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="card-kicker" style="margin-bottom:0.25rem">Dossier &amp; Capabilities</div>
+          <h2 class="section-title">Experience, Skills &amp; Education</h2>
+          <p class="section-sub">Matching skills and experience bullets highlight automatically when using the Role-Fit Matcher.</p>
+        </div>
+      </div>
+
+      <div class="exp-grid">
+        <div class="bento-card">
+          <div class="card-kicker">Work Experience</div>
+          <div id="experience-list"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="bento-card">
+            <div class="card-kicker">Technical Skills</div>
+            <div id="skills-list"></div>
+          </div>
+
+          <div class="bento-card">
+            <div class="card-kicker">Education &amp; Certifications</div>
+            <div class="exp-item">
+              <div class="exp-role" style="font-size:0.95rem">Diploma in ICT — Applications Development</div>
+              <div class="exp-org">Cape Peninsula University of Technology (CPUT)</div>
+              <div class="exp-date">2023 – 2025 | NQF Exit Level 6, 360 Credits, Completed</div>
+              <p style="font-size:0.82rem;color:var(--text-muted)">Distinctions: Project 3 – 85%, Project Presentation 3 – 75%</p>
+            </div>
+            <div class="exp-item">
+              <div class="exp-role" style="font-size:0.95rem">Certificate in Cyber Security — Cum Laude</div>
+              <div class="exp-org">Cyber Security Institute (CSI Academy)</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-role" style="font-size:0.95rem">National Senior Certificate</div>
+              <div class="exp-org">Supero Combined School (2022)</div>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="card-kicker">Reference</div>
+            <div class="exp-role" style="font-size:0.95rem">Mogamat Tashreeq Van Der Schyff</div>
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.65rem">Group Leader, Plum Systems</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+              <button class="btn btn-sm copy-btn" data-copy="tashreeq@plum.systems" data-label="Reference email copied">tashreeq@plum.systems</button>
+              <button class="btn btn-sm copy-btn" data-copy="076 838 9012" data-label="Reference phone copied">076 838 9012</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="card-kicker" style="margin-bottom:0.25rem">Direct Channels</div>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-sub">One-click copy for direct details, or compose a formatted email ready to send.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="bento-card" style="display:flex;flex-direction:column;gap:0.7rem">
+          <div class="card-kicker">Contact Details</div>
+          <div class="tele-row" style="margin-top:0">
+            <div>
+              <div class="out-label">Email</div>
+              <div class="tele-val">Tsireledzombedzi93@gmail.com</div>
+            </div>
+            <button class="btn btn-sm copy-btn" data-copy="Tsireledzombedzi93@gmail.com" data-label="Email copied">Copy</button>
+          </div>
+          <div class="tele-row" style="margin-top:0">
+            <div>
+              <div class="out-label">Phone</div>
+              <div class="tele-val">079 897 6817</div>
+            </div>
+            <button class="btn btn-sm copy-btn" data-copy="079 897 6817" data-label="Phone copied">Copy</button>
+          </div>
+          <div class="tele-row" style="margin-top:0">
+            <div>
+              <div class="out-label">GitHub Handle</div>
+              <div class="tele-val">@tsireledzonetshilonwe</div>
+            </div>
+            <button class="btn btn-sm copy-btn" data-copy="@tsireledzonetshilonwe" data-label="GitHub handle copied">Copy</button>
+          </div>
+          <div class="tele-row" style="margin-top:0">
+            <div>
+              <div class="out-label">Studio</div>
+              <div class="tele-val">MSTR Software Solutions (Built by Four)</div>
+            </div>
+            <span class="badge badge-amber">Est. 2026</span>
+          </div>
+        </div>
+
+        <form class="bento-card" id="contact-form">
+          <div class="card-kicker">Message Composer</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem">
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input id="c-name" type="text" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" type="email" required placeholder="you@company.com" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-subject">Subject</label>
+            <input id="c-subject" type="text" required placeholder="Engineering Role / Collaboration" />
+          </div>
+          <div class="field">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" required placeholder="Share details about the opportunity or project..."></textarea>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.55rem">
+            <button type="submit" class="btn btn-cyan">Open Mail Client</button>
+            <button type="button" id="copy-draft-btn" class="btn">Copy Draft</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>TPN // ENG &middot; Tsireledzo Prince Netshilonwe &middot; Zero-Dependency Single File</span>
+    <span>Co-Founder @ MSTR Software Solutions &middot; Endless solutions. Driven by innovation. Built by Four.</span>
+  </footer>
+
+  <!-- SLIDE-OVER ARCHITECTURE DRAWER -->
+  <div id="drawer-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="dr-title">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span id="dr-badge" class="badge badge-cyan" style="margin-bottom:0.4rem"></span>
+          <h3 id="dr-title" style="font-size:1.35rem;font-weight:800"></h3>
+          <div id="dr-role" style="font-size:0.8rem;color:var(--text-muted);margin-top:0.15rem"></div>
+        </div>
+        <button id="dr-close" class="btn btn-sm" aria-label="Close drawer">&times;</button>
+      </div>
+      <div class="drawer-body" id="dr-body"></div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE ATS-FRIENDLY CV MODAL -->
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Printable CV">
+    <div class="modal-panel">
+      <div class="drawer-head" style="padding:1rem 1.25rem">
+        <div>
+          <span class="badge badge-cyan">ATS-Friendly Print View</span>
+          <h3 style="font-size:1.1rem;font-weight:700;margin-top:0.25rem">Tsireledzo Prince Netshilonwe — CV</h3>
+        </div>
+        <div style="display:flex;gap:0.5rem">
+          <button id="print-btn" class="btn btn-cyan btn-sm">Print / Save PDF</button>
+          <button id="cv-close-btn" class="btn btn-sm">&times;</button>
+        </div>
+      </div>
+      <div id="cv-print-area" style="overflow-y:auto;padding:1.25rem;background:var(--card-2)">
+        <div class="cv-sheet">
+          <h2>TSIRELEDZO PRINCE NETSHILONWE</h2>
+          <p><strong>Software Developer | AI &amp; Backend Engineering | Full-Stack | Co-Founder @ MSTR Software Solutions</strong></p>
+          <p>Kempton Park, Gauteng, SA | 079 897 6817 | Tsireledzombedzi93@gmail.com | GitHub: @tsireledzonetshilonwe</p>
+
+          <h3>Profile</h3>
+          <p>Recent ICT Applications Development graduate (CPUT, NQF Level 6) with software development experience across web development and backend AI engineering internships. Proficient in Python, SQL, Java, and JavaScript/React, with practical exposure to REST APIs and machine learning concepts. Eager to bring an automation-and-AI mindset to a software development or digital solutions team.</p>
+
+          <h3>Work Experience</h3>
+          <p><strong>Co-Founder &amp; Software Engineer — MSTR Software Solutions</strong> | 2026 – Present</p>
+          <ul>
+            <li>Co-founded a software studio building custom mobile apps, web applications, SaaS platforms, and digital products ("Built by Four").</li>
+            <li>Engineered flagship solutions including Rapid Care (health tech platform) and Ngobe Exalt (innovation platform).</li>
+          </ul>
+          <p style="margin-top:0.45rem"><strong>Backend AI Engineer Intern — FlyRank AI (Remote)</strong> | Jun 2026 – Sep 2026</p>
+          <ul>
+            <li>Developed backend AI engineering components for FlyRank's organic-growth automation platform, supporting systems behind AI-driven product features.</li>
+            <li>Built and maintained AI-related services and data flows in Python, applying backend development best practices across the SDLC.</li>
+            <li>Worked cross-functionally in a remote, fast-moving environment to ship production-ready backend functionality on schedule.</li>
+          </ul>
+          <p style="margin-top:0.45rem"><strong>Software Development Intern — Plum Systems</strong> | Jan 2025 – Dec 2025</p>
+          <ul>
+            <li>Built, tested, and maintained production web applications using React and JavaScript, delivering features used by real end-users.</li>
+            <li>Collaborated with senior developers and QA engineers across the full SDLC, participating in peer code reviews to uphold code quality standards.</li>
+            <li>Applied Agile/Scrum methodologies daily — stand-ups, sprint planning, and retrospectives — to consistently meet delivery targets.</li>
+            <li>Used Git for version control and professional branching strategies; documented technical processes and internal knowledge base entries.</li>
+          </ul>
+
+          <h3>Flagship Projects</h3>
+          <ul>
+            <li><strong>PulseNotes</strong> (Java, Spring Boot 3.4.1, H2 Database, Gemini API, REST API): AI-powered note organizer application.</li>
+            <li><strong>Rapid Care</strong> (MSTR Software Solutions — Health Tech &amp; SaaS): Digital platform connecting technology with care-related services.</li>
+            <li><strong>Ngobe Exalt</strong> (MSTR Software Solutions — Platform &amp; Product): Scalable innovation platform built with modern UI/UX.</li>
+          </ul>
+
+          <h3>Technical Skills</h3>
+          <p><strong>Languages:</strong> Python, Java, JavaScript, SQL, HTML, CSS</p>
+          <p><strong>Frameworks &amp; Tools:</strong> React, Angular, Redux, Firebase, Spring Boot, RESTful APIs, Git, GitHub</p>
+          <p><strong>AI / ML:</strong> Machine learning concepts, data-driven application design, Generative AI use cases, Gemini API</p>
+          <p><strong>Automation &amp; Low-Code:</strong> Python scripting; Microsoft Power Platform (Power Apps, Power Automate, Copilot Studio)</p>
+          <p><strong>Databases &amp; Analytics:</strong> MySQL, H2, Firebase (NoSQL), schema design, normalization, reporting</p>
+          <p><strong>Platforms &amp; Practices:</strong> Linux, Windows, Agile/Scrum, OOP, debugging, code review</p>
+
+          <h3>Education &amp; Certification</h3>
+          <p><strong>Diploma in ICT — Applications Development</strong>, CPUT (2023 – 2025) | NQF Exit Level 6, 360 Credits | Distinctions: Project 3 – 85%, Project Presentation 3 – 75%</p>
+          <p><strong>Certificate in Cyber Security — Cum Laude</strong>, Cyber Security Institute (CSI Academy)</p>
+          <p><strong>National Senior Certificate</strong>, Supero Combined School (2022)</p>
+
+          <h3>Reference</h3>
+          <p><strong>Mogamat Tashreeq Van Der Schyff</strong> — Group Leader, Plum Systems | tashreeq@plum.systems | 076 838 9012</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         DATA — EXACTLY 3 PROJECTS + CV DOSSIER
+         ============================================================ */
+      const PROJECTS = [
+        {
+          id: 'pulsenotes',
+          title: 'PulseNotes',
+          origin: 'Featured | Personal AI Product',
+          category: 'AI & Backend',
+          role: 'Creator & Backend Engineer',
+          stack: ['Java', 'Spring Boot 3.4.1', 'H2 Database', 'Gemini API', 'REST API'],
+          description: 'AI-powered note organizer application built with Spring Boot and the Gemini API for intelligent note processing, tagging, and organization.',
+          features: [
+            'RESTful API layer in Spring Boot 3.4.1 for creating, retrieving, and organizing notes.',
+            'Gemini API integration for automated note summarization, tagging, and prioritization.',
+            'Embedded H2 relational database for fast, zero-configuration persistence.',
+            'Modular service separation keeping AI prompts decoupled from core CRUD logic.'
+          ],
+          flow: ['Raw Note Input', 'Spring Boot REST API', 'Gemini AI Service', 'H2 Database']
+        },
+        {
+          id: 'rapidcare',
+          title: 'Rapid Care',
+          origin: 'MSTR Software Solutions | Health Tech',
+          category: 'Health Tech & SaaS',
+          role: 'Co-Founder & Engineer, MSTR Software Solutions',
+          stack: ['Custom Web & Mobile Architecture', 'APIs', 'Cloud-Ready Systems'],
+          description: 'Technology designed to make care more accessible. A digital platform that connects technology with the delivery and management of care-related services, simplifying processes for users and providers.',
+          features: [
+            'Accessible digital workflows bridging care providers and end-users.',
+            'API-driven service layer designed for web and mobile client compatibility.',
+            'Cloud-ready system structure built for reliability and future service scaling.',
+            'Streamlined intake and management flows to reduce administrative friction.'
+          ],
+          flow: ['Users & Providers', 'Web / Mobile Client', 'API Gateway Layer', 'Care Services Data']
+        },
+        {
+          id: 'ngobeexalt',
+          title: 'Ngobe Exalt',
+          origin: 'MSTR Software Solutions | Innovation Platform',
+          category: 'Platform & Product',
+          role: 'Co-Founder & Engineer, MSTR Software Solutions',
+          stack: ['Web Application', 'Scalable Backend', 'Modern UI/UX'],
+          description: 'Building digital solutions with ambition. Combining technology, usability, and innovation to address practical needs and create new opportunities with a strong technological foundation.',
+          features: [
+            'Modern, responsive web UI/UX tailored for clarity and practical usability.',
+            'Scalable backend foundation supporting modular product growth.',
+            'Engineered under MSTR Software Solutions ("Built by Four") quality standards.',
+            'Structured to turn emerging business ideas into dependable digital products.'
+          ],
+          flow: ['Modern Web UI', 'Application Logic', 'Scalable Backend', 'Product Opportunities']
+        }
+      ];
+
+      const EXPERIENCE = [
+        {
+          role: 'Co-Founder & Software Engineer',
+          org: 'MSTR Software Solutions',
+          date: '2026 – Present',
+          bullets: [
+            'Co-founded a software studio building custom mobile apps, web applications, SaaS platforms, and digital products ("Built by Four").',
+            'Engineered flagship solutions including Rapid Care (health tech platform) and Ngobe Exalt (innovation platform).'
+          ]
+        },
+        {
+          role: 'Backend AI Engineer Intern',
+          org: 'FlyRank AI (Remote)',
+          date: 'Jun 2026 – Sep 2026',
+          bullets: [
+            "Developed backend AI engineering components for FlyRank's organic-growth automation platform, supporting systems behind AI-driven product features.",
+            'Built and maintained AI-related services and data flows in Python, applying backend development best practices across the SDLC.',
+            'Worked cross-functionally in a remote, fast-moving environment to ship production-ready backend functionality on schedule.'
+          ]
+        },
+        {
+          role: 'Software Development Intern',
+          org: 'Plum Systems',
+          date: 'Jan 2025 – Dec 2025',
+          bullets: [
+            'Built, tested, and maintained production web applications using React and JavaScript, delivering features used by real end-users.',
+            'Collaborated with senior developers and QA engineers across the full SDLC, participating in peer code reviews to uphold code quality standards.',
+            'Applied Agile/Scrum methodologies daily — stand-ups, sprint planning, and retrospectives — to consistently meet delivery targets.',
+            'Used Git for version control and professional branching strategies within a team environment.',
+            'Documented technical processes and maintained internal knowledge base entries.'
+          ]
+        }
+      ];
+
+      const SKILLS = [
+        { group: 'Languages', items: ['Python', 'Java', 'JavaScript', 'SQL', 'HTML', 'CSS'] },
+        { group: 'Frameworks & Tools', items: ['React', 'Angular', 'Redux', 'Firebase', 'Spring Boot', 'RESTful APIs', 'Git', 'GitHub'] },
+        { group: 'AI / ML', items: ['Machine learning concepts', 'Data-driven application design', 'Generative AI use cases', 'Gemini API'] },
+        { group: 'Automation & Low-Code', items: ['Python scripting', 'Power Apps', 'Power Automate', 'Copilot Studio'] },
+        { group: 'Databases & Analytics', items: ['MySQL', 'H2', 'Firebase (NoSQL)', 'Schema design', 'Normalization', 'Reporting'] },
+        { group: 'Platforms & Practices', items: ['Linux', 'Windows', 'Agile/Scrum', 'OOP', 'Debugging', 'Code review'] }
+      ];
+
+      const ROLE_PRESETS = {
+        backend_ai: ['python', 'ai', 'gemini', 'rest', 'sql', 'api', 'data', 'automation', 'sdlc', 'h2'],
+        fullstack: ['react', 'javascript', 'html', 'css', 'web', 'saas', 'api', 'git', 'firebase', 'agile'],
+        java_spring: ['java', 'spring', 'boot', 'h2', 'sql', 'rest', 'oop', 'mysql', 'api', 'gemini']
+      };
+
+      /* ============================================================
+         TOAST & CLIPBOARD
+         ============================================================ */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+        } else fallbackCopy(text, label);
+      }
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(label); } catch (e) { showToast('Copy failed'); }
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy, btn.dataset.label || 'Copied'));
+      });
+
+      /* ============================================================
+         THEME TOGGLE
+         ============================================================ */
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-btn');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(t) {
+        htmlEl.setAttribute('data-theme', t);
+        themeLabel.textContent = t === 'dark' ? 'Light' : 'Dark';
+        try { localStorage.setItem('tpn-bento-theme', t); } catch (e) {}
+      }
+      try {
+        const saved = localStorage.getItem('tpn-bento-theme');
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+      } catch (e) {}
+      themeBtn.addEventListener('click', () => {
+        applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      /* ============================================================
+         CURSOR SPOTLIGHT BORDER GLOW
+         ============================================================ */
+      document.addEventListener('mousemove', (e) => {
+        document.querySelectorAll('.bento-card').forEach(card => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      }, { passive: true });
+
+      /* ============================================================
+         LIVE SAST CLOCK
+         ============================================================ */
+      const clockEl = document.getElementById('sast-clock');
+      function tickClock() {
+        try {
+          clockEl.textContent = new Intl.DateTimeFormat('en-ZA', {
+            timeZone: 'Africa/Johannesburg',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+          }).format(new Date());
+        } catch (e) { clockEl.textContent = 'SAST'; }
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      /* ============================================================
+         RENDER PROJECTS, EXPERIENCE & SKILLS
+         ============================================================ */
+      const projGrid = document.getElementById('projects-grid');
+      projGrid.innerHTML = PROJECTS.map(p => `
+        <button class="bento-card proj-card" data-pid="${p.id}" type="button">
+          <div>
+            <span class="badge ${p.id === 'pulsenotes' ? 'badge-cyan' : 'badge-amber'}">${p.origin}</span>
+            <h3 class="proj-title">${p.title}</h3>
+            <p class="proj-desc">${p.description}</p>
+            <div class="tag-row">
+              ${p.stack.map(s => `<span class="tag skill-tag">${s}</span>`).join('')}
+            </div>
+          </div>
+          <div class="proj-cta">
+            <span>${p.category}</span>
+            <span>Architecture &rarr;</span>
+          </div>
+        </button>
+      `).join('');
+
+      document.getElementById('experience-list').innerHTML = EXPERIENCE.map(e => `
+        <div class="exp-item">
+          <div class="exp-role">${e.role}</div>
+          <div class="exp-org">${e.org}</div>
+          <div class="exp-date">${e.date}</div>
+          <ul class="exp-bullets">
+            ${e.bullets.map(b => `<li class="exp-bullet">${b}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      document.getElementById('skills-list').innerHTML = SKILLS.map(g => `
+        <div class="skill-group">
+          <div class="skill-group-name">${g.group}</div>
+          <div class="tag-row">
+            ${g.items.map(s => `<span class="tag skill-tag">${s}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      /* ============================================================
+         ENGINEERING ACTIVITY HEATMAP (SVG)
+         ============================================================ */
+      const heatWrap = document.getElementById('heatmap-wrap');
+      const cols = 34, rows = 7, size = 11, gap = 3;
+      let rects = '';
+      for (let c = 0; c < cols; c++) {
+        for (let r = 0; r < rows; r++) {
+          const seed = Math.sin(c * 1.7 + r * 3.1) * 0.5 + 0.5;
+          const level = c > 24 ? (seed > 0.25 ? Math.min(4, Math.floor(seed * 5)) : 1) : Math.floor(seed * 4);
+          rects += `<rect x="${c * (size + gap)}" y="${r * (size + gap)}" width="${size}" height="${size}" rx="2.5" fill="var(--heat-${level})" />`;
+        }
+      }
+      heatWrap.innerHTML = `<svg width="${cols * (size + gap)}" height="${rows * (size + gap)}" viewBox="0 0 ${cols * (size + gap)} ${rows * (size + gap)}" role="img" aria-label="2025 to 2026 engineering contribution heatmap">${rects}</svg>`;
+
+      /* ============================================================
+         LIVE ROLE-FIT MATCHER
+         ============================================================ */
+      const matcherInput = document.getElementById('matcher-input');
+      const matchScoreEl = document.getElementById('match-score');
+      const matchFillEl = document.getElementById('match-fill');
+      const matchHitsEl = document.getElementById('matcher-hits');
+
+      function runMatcher(keywords) {
+        const clean = keywords.map(k => k.trim().toLowerCase()).filter(Boolean);
+        if (!clean.length) return;
+
+        const skillTags = document.querySelectorAll('.skill-tag');
+        const bullets = document.querySelectorAll('.exp-bullet');
+        const matchedTerms = new Set();
+
+        skillTags.forEach(tag => {
+          const txt = tag.textContent.toLowerCase();
+          const hit = clean.some(k => txt.includes(k));
+          tag.classList.toggle('match-hit', hit);
+          if (hit) clean.forEach(k => { if (txt.includes(k)) matchedTerms.add(k); });
+        });
+
+        bullets.forEach(li => {
+          const txt = li.textContent.toLowerCase();
+          const hit = clean.some(k => txt.includes(k));
+          li.classList.toggle('bullet-hit', hit);
+          if (hit) clean.forEach(k => { if (txt.includes(k)) matchedTerms.add(k); });
+        });
+
+        const pct = Math.min(98, Math.max(20, Math.round((matchedTerms.size / clean.length) * 100)));
+        matchScoreEl.textContent = `${pct}%`;
+        matchFillEl.style.width = `${pct}%`;
+        matchHitsEl.innerHTML = Array.from(matchedTerms).slice(0, 8).map(t => `<span class="badge badge-amber">${t}</span>`).join('');
+      }
+
+      document.querySelectorAll('.role-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.role-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          matcherInput.value = '';
+          runMatcher(ROLE_PRESETS[pill.dataset.role]);
+        });
+      });
+
+      matcherInput.addEventListener('input', () => {
+        const val = matcherInput.value.trim();
+        if (!val) {
+          const active = document.querySelector('.role-pill.active');
+          runMatcher(ROLE_PRESETS[active ? active.dataset.role : 'backend_ai']);
+          return;
+        }
+        runMatcher(val.split(/[\s,;]+/));
+      });
+
+      runMatcher(ROLE_PRESETS.backend_ai);
+
+      /* ============================================================
+         PULSENOTES AI MINI-SANDBOX
+         ============================================================ */
+      const SAMPLES = {
+        meeting: 'Sprint sync with MSTR team: finalize Rapid Care onboarding flow by Friday, review Ngobe Exalt API endpoints, and prepare demo deck for prospective clients. Action: send updated schema notes to backend lead.',
+        bug: 'URGENT bug in production: login request returns HTTP 500 intermittently when token expires during note save in PulseNotes. Need to inspect Spring Boot auth filter, reproduce locally with H2, and deploy fix today.',
+        study: 'Study note on REST API design and machine learning basics: keep controllers stateless, validate payloads early, use proper HTTP status codes (200, 201, 400, 404), and isolate AI prompt templates in a service layer.'
+      };
+
+      const sbInput = document.getElementById('sandbox-input');
+      const sbPriority = document.getElementById('sb-priority');
+      const sbTags = document.getElementById('sb-tags');
+      const sbSummary = document.getElementById('sb-summary');
+      const sbActions = document.getElementById('sb-actions');
+
+      function analyzeNote(text) {
+        const t = text.trim();
+        if (!t) { showToast('Please enter or select a note first'); return; }
+        const lower = t.toLowerCase();
+
+        // Priority heuristic
+        let prio = 'Medium';
+        if (/(urgent|bug|500|crash|asap|critical|fix today)/.test(lower)) prio = 'High Priority';
+        else if (/(study|note|idea|reading|learn)/.test(lower)) prio = 'Low / Reference';
+        sbPriority.textContent = prio;
+
+        // Tag extraction
+        const kwMap = [
+          ['bug', '#bugfix'], ['api', '#api'], ['sprint', '#agile'], ['mstr', '#mstr'],
+          ['rapid care', '#rapid-care'], ['ngobe', '#ngobe-exalt'], ['pulsenotes', '#pulsenotes'],
+          ['spring', '#spring-boot'], ['rest', '#rest-api'], ['h2', '#database'], ['study', '#learning'],
+          ['ml', '#ai-ml'], ['machine learning', '#ai-ml'], ['meeting', '#meeting'], ['schema', '#sql']
+        ];
+        const found = [];
+        kwMap.forEach(([k, tag]) => { if (lower.includes(k) && !found.includes(tag)) found.push(tag); });
+        if (!found.length) found.push('#general', '#notes');
+        sbTags.innerHTML = found.slice(0, 4).map(tag => `<span class="tag match-hit">${tag}</span>`).join('');
+
+        // Summary
+        const firstSentence = t.split(/[.!?]/)[0].trim();
+        sbSummary.textContent = firstSentence.length > 140 ? firstSentence.slice(0, 140) + '...' : firstSentence + '.';
+
+        // Action items
+        const actions = [];
+        if (/(fix|bug|inspect|reproduce)/.test(lower)) actions.push('Reproduce the issue locally and patch the failing handler.');
+        if (/(finalize|review|send|prepare|demo)/.test(lower)) actions.push('Complete follow-up deliverables and share updates with the team.');
+        if (/(study|validate|controller|prompt)/.test(lower)) actions.push('Document key patterns and apply them in the next Spring Boot build.');
+        if (!actions.length) actions.push('Review note summary and schedule next step in task list.');
+        sbActions.innerHTML = actions.map(a => `<li>${a}</li>`).join('');
+        showToast('Note analyzed by PulseNotes sandbox');
+      }
+
+      document.querySelectorAll('.sample-note-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sbInput.value = SAMPLES[btn.dataset.sample];
+          analyzeNote(sbInput.value);
+        });
+      });
+      document.getElementById('analyze-btn').addEventListener('click', () => analyzeNote(sbInput.value));
+      document.getElementById('clear-sandbox-btn').addEventListener('click', () => { sbInput.value = ''; });
+
+      /* ============================================================
+         SLIDE-OVER ARCHITECTURE DRAWER
+         ============================================================ */
+      const drBackdrop = document.getElementById('drawer-backdrop');
+      const drBadge = document.getElementById('dr-badge');
+      const drTitle = document.getElementById('dr-title');
+      const drRole = document.getElementById('dr-role');
+      const drBody = document.getElementById('dr-body');
+
+      function buildArchSvg(nodes) {
+        const w = 122, h = 44, gap = 28;
+        const totalW = nodes.length * w + (nodes.length - 1) * gap + 16;
+        const items = nodes.map((label, i) => {
+          const x = 8 + i * (w + gap);
+          const arrow = i < nodes.length - 1
+            ? `<line x1="${x + w + 2}" y1="32" x2="${x + w + gap - 4}" y2="32" stroke="var(--amber)" stroke-width="2" />
+               <polygon points="${x + w + gap - 8},27 ${x + w + gap - 1},32 ${x + w + gap - 8},37" fill="var(--amber)" />`
+            : '';
+          return `<rect x="${x}" y="10" width="${w}" height="${h}" rx="8" fill="var(--card-2)" stroke="var(--cyan)" stroke-width="1.2" />
+                  <text x="${x + w / 2}" y="35" text-anchor="middle" fill="var(--text)" font-size="10" font-family="ui-monospace, monospace">${label}</text>${arrow}`;
+        }).join('');
+        return `<svg width="${totalW}" height="64" viewBox="0 0 ${totalW} 64" role="img" aria-label="Architecture data flow diagram">${items}</svg>`;
+      }
+
+      function openDrawer(pid) {
+        const p = PROJECTS.find(x => x.id === pid);
+        if (!p) return;
+        drBadge.textContent = p.origin;
+        drTitle.textContent = p.title;
+        drRole.textContent = p.role;
+        drBody.innerHTML = `
+          <div>
+            <div class="out-label">Overview</div>
+            <p style="font-size:0.9rem;color:var(--text-muted)">${p.description}</p>
+          </div>
+          <div>
+            <div class="out-label">Architecture Data-Flow Diagram</div>
+            <div class="arch-box">${buildArchSvg(p.flow)}</div>
+          </div>
+          <div>
+            <div class="out-label">Key Features</div>
+            <ul style="margin-left:1.15rem;display:flex;flex-direction:column;gap:0.45rem;font-size:0.88rem;color:var(--text-muted)">
+              ${p.features.map(f => `<li>${f}</li>`).join('')}
+            </ul>
+          </div>
+          <div>
+            <div class="out-label">Tech Stack</div>
+            <div class="tag-row">${p.stack.map(s => `<span class="tag match-hit">${s}</span>`).join('')}</div>
+          </div>
+        `;
+        drBackdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        drBackdrop.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      projGrid.querySelectorAll('.proj-card').forEach(card => {
+        card.addEventListener('click', () => openDrawer(card.dataset.pid));
+      });
+      document.getElementById('dr-close').addEventListener('click', closeDrawer);
+      drBackdrop.addEventListener('click', e => { if (e.target === drBackdrop) closeDrawer(); });
+
+      /* ============================================================
+         PRINTABLE CV MODAL
+         ============================================================ */
+      const cvModal = document.getElementById('cv-modal');
+      document.getElementById('open-cv-btn').addEventListener('click', () => {
+        cvModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+      document.getElementById('cv-close-btn').addEventListener('click', () => {
+        cvModal.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+      document.getElementById('print-btn').addEventListener('click', () => window.print());
+      cvModal.addEventListener('click', e => {
+        if (e.target === cvModal) { cvModal.classList.remove('open'); document.body.style.overflow = ''; }
+      });
+
+      /* ============================================================
+         CONTACT COMPOSER & ACTIVE NAV
+         ============================================================ */
+      const contactForm = document.getElementById('contact-form');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        const email = document.getElementById('c-email').value.trim();
+        const subject = document.getElementById('c-subject').value.trim();
+        const msg = document.getElementById('c-msg').value.trim();
+        const body = `From: ${name} (${email})\n\n${msg}`;
+        showToast('Opening your email client...');
+        window.location.href = `mailto:Tsireledzombedzi93@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      document.getElementById('copy-draft-btn').addEventListener('click', () => {
+        const name = document.getElementById('c-name').value.trim() || 'Recruiter';
+        const subject = document.getElementById('c-subject').value.trim() || 'Opportunity';
+        const msg = document.getElementById('c-msg').value.trim() || '';
+        copyText(`To: Tsireledzombedzi93@gmail.com\nSubject: ${subject}\nFrom: ${name}\n\n${msg}`, 'Draft copied to clipboard');
+      });
+
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navTabs.forEach(t => t.classList.toggle('active', t.dataset.tab === entry.target.id));
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      document.querySelectorAll('section[id]').forEach(s => {
+        if (['overview', 'projects', 'experience', 'contact'].includes(s.id)) spy.observe(s);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          cvModal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
